@@ -21,7 +21,10 @@ const commits = git('log', '-z', '--format=%H%n%B', range)
   .split('\0')
   .filter(Boolean)
   .map((rec) => ({ sha: rec.slice(0, 40), message: rec.slice(41) }));
-const parsed = parseConventionalCommits(commits);
+// release-please's default logger writes debug notes to stdout, which is this script's output.
+const toStderr = (...args) => console.error(...args);
+const stderrLogger = { error: toStderr, warn: toStderr, info: toStderr, debug: toStderr, trace: toStderr };
+const parsed = parseConventionalCommits(commits, stderrLogger);
 const notes = await new DefaultChangelogNotes().buildNotes(parsed, {
   owner,
   repository,
