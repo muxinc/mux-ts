@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.4.0](https://github.com/muxinc/mux-ts/compare/v16.3.0...v16.4.0) (2026-11-30)
+
+
+### Chores
+
+* **mcp:** pin stlc-mcp with the hono 4.13.16 floor ([ae22532](https://github.com/muxinc/mux-ts/commit/ae2253295fbaee2226920e87e06bef5c8243d60b))
+
 ## [16.3.0](https://github.com/muxinc/mux-ts/compare/v16.2.0...v16.3.0) (2026-11-23)
 
 
@@ -7,8 +14,6 @@
 
 * **robots:** add an optional error code to Robots error responses ([9362c4d](https://github.com/muxinc/mux-ts/commit/9362c4dadadf1a03c81173b1c3a7df9f44102c28))
 * **video:** Add optimizing asset progress state ([ef0410d](https://github.com/muxinc/mux-ts/commit/ef0410d7f6f6ae1ad8adaf6a933c6857f03912b3))
-* **webhooks:** generate verification and typed events in Java and Kotlin ([c00e144](https://github.com/muxinc/mux-ts/commit/c00e144f5954f2a416fb3208e0e58eef5ca2be6d))
-* **webhooks:** typed webhook payloads in Java, Kotlin and PHP; slimmer Java/Kotlin tests ([fe86d79](https://github.com/muxinc/mux-ts/commit/fe86d791831f50f15fbbde4b02506b4dd0ece004))
 
 
 ### Bug Fixes
