@@ -1,5 +1,17 @@
 # Changelog
 
+## [16.4.0](https://github.com/muxinc/mux-ts/compare/v16.3.0...v16.4.0) (2026-11-30)
+
+
+### Features
+
+* **csharp:** typed type and data on BaseWebhookEvent ([d1c428e](https://github.com/muxinc/mux-ts/commit/d1c428ee84e386ba1118fa8fe6cb70d897836e6c))
+
+
+### Chores
+
+* **mcp:** pin stlc-mcp with the hono 4.13.16 floor ([ae22532](https://github.com/muxinc/mux-ts/commit/ae2253295fbaee2226920e87e06bef5c8243d60b))
+
 ## [16.3.0](https://github.com/muxinc/mux-ts/compare/v16.2.0...v16.3.0) (2026-11-23)
 
 
