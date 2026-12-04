@@ -1,5 +1,23 @@
 # Changelog
 
+## [16.5.0](https://github.com/muxinc/mux-ts/compare/v16.4.0...v16.5.0) (2026-12-04)
+
+
+### Features
+
+* **robots:** add Directive automation and update-directive ([08c4066](https://github.com/muxinc/mux-ts/commit/08c4066e8a6b05f73916ead27a1fef0bb77d4056))
+
+
+### Bug Fixes
+
+* match playback error bodies and the v1 job list to the API ([2d405e2](https://github.com/muxinc/mux-ts/commit/2d405e263291cdb91bd4f1930c9cba55e4159a67))
+* **sdks:** stop sending API credentials to the playback hosts ([ad6806e](https://github.com/muxinc/mux-ts/commit/ad6806edba8cc674d92227f9ebf98ac8a3298f27))
+
+
+### Chores
+
+* **webhooks:** route inline webhook unions by their discriminator ([68e6894](https://github.com/muxinc/mux-ts/commit/68e6894cef2ba327437d49c4f1f47d43f12286ee))
+
 ## [16.4.0](https://github.com/muxinc/mux-ts/compare/v16.3.0...v16.4.0) (2026-11-30)
 
 
