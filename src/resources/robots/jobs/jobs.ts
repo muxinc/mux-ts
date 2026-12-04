@@ -286,7 +286,7 @@ export interface JobSummary {
   updated_at: number;
 
   /**
-   * The Robots workflow for this binding.
+   * Workflow type that created this job.
    */
   workflow:
     | 'analyze-structure'
@@ -294,6 +294,7 @@ export interface JobSummary {
     | 'generate-contextual-text'
     | 'moderate'
     | 'generate-chapters'
+    | 'find-scenes'
     | 'edit-captions'
     | 'translate-captions'
     | 'translate-audio'
