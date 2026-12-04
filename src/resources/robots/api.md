@@ -215,10 +215,16 @@ Methods:
 Types:
 
 - <code><a href="./directives/directives.ts">Directive</a></code>
+- <code><a href="./directives/directives.ts">DirectiveAutomation</a></code>
 - <code><a href="./directives/directives.ts">DirectiveBinding</a></code>
+- <code><a href="./directives/directives.ts">DirectiveCondition</a></code>
+- <code><a href="./directives/directives.ts">DirectiveConditionAnd</a></code>
+- <code><a href="./directives/directives.ts">DirectiveConditionOr</a></code>
 - <code><a href="./directives/directives.ts">DirectiveLinks</a></code>
+- <code><a href="./directives/directives.ts">DirectiveNumberPredicate</a></code>
 - <code><a href="./directives/directives.ts">DirectiveSelfLink</a></code>
 - <code><a href="./directives/directives.ts">DirectiveShotsResource</a></code>
+- <code><a href="./directives/directives.ts">DirectiveStringPredicate</a></code>
 - <code><a href="./directives/directives.ts">DirectiveSubject</a></code>
 - <code><a href="./directives/directives.ts">DirectiveTrackResource</a></code>
 - <code><a href="./directives/directives.ts">DirectiveListResponse</a></code>
@@ -228,6 +234,7 @@ Methods:
 - <code title="post /robots/v1/directives">client.robots.directives.<a href="./directives/directives.ts">create</a>({ ...params }) -> Directive</code>
 - <code title="get /robots/v1/directives">client.robots.directives.<a href="./directives/directives.ts">list</a>({ ...params }) -> DirectiveListResponsesBasePage</code>
 - <code title="get /robots/v1/directives/{DIRECTIVE_ID}">client.robots.directives.<a href="./directives/directives.ts">retrieve</a>(directiveID) -> Directive</code>
+- <code title="patch /robots/v1/directives/{DIRECTIVE_ID}">client.robots.directives.<a href="./directives/directives.ts">update</a>(directiveID, { ...params }) -> Directive</code>
 - <code title="delete /robots/v1/directives/{DIRECTIVE_ID}">client.robots.directives.<a href="./directives/directives.ts">delete</a>(directiveID) -> void</code>
 
 ### Runs
@@ -236,6 +243,7 @@ Types:
 
 - <code><a href="./directives/runs.ts">DirectiveNodeState</a></code>
 - <code><a href="./directives/runs.ts">DirectiveRun</a></code>
+- <code><a href="./directives/runs.ts">DirectiveRunTriggerSource</a></code>
 
 Methods:
 

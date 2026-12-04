@@ -209,6 +209,7 @@ const fuse = new Fuse(
     'client.robots.directives.delete',
     'client.robots.directives.list',
     'client.robots.directives.retrieve',
+    'client.robots.directives.update',
     'client.robots.directives.runs.create',
     'client.robots.directives.runs.list',
     'client.robots.directives.runs.retrieve',

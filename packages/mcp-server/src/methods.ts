@@ -611,6 +611,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/robots/v1/directives/{DIRECTIVE_ID}',
   },
   {
+    clientCallName: 'client.robots.directives.update',
+    fullyQualifiedName: 'robots.directives.update',
+    httpMethod: 'patch',
+    httpPath: '/robots/v1/directives/{DIRECTIVE_ID}',
+  },
+  {
     clientCallName: 'client.robots.directives.delete',
     fullyQualifiedName: 'robots.directives.delete',
     httpMethod: 'delete',

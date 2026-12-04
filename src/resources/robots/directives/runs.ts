@@ -193,6 +193,11 @@ export namespace DirectiveNodeState {
   }
 }
 
+/**
+ * A Directive execution for one asset. An in-progress run prevents another run of
+ * the same Directive on the same asset. This does not guarantee exactly-once
+ * execution: a later start after the previous run finishes can create another run.
+ */
 export interface DirectiveRun {
   /**
    * Opaque run identifier (drvrun\_...).
@@ -226,7 +231,23 @@ export interface DirectiveRun {
    * Bare Mux asset ID targeted by the run.
    */
   subject_id: string;
+
+  /**
+   * Server-managed run origin: manual for an API start, attachment for an explicit
+   * asset attachment, or automation for automatic asset selection. Attachment takes
+   * precedence when the same event also matches automation. An existing run retains
+   * its origin.
+   */
+  trigger_source: DirectiveRunTriggerSource | null;
 }
+
+/**
+ * Server-managed run origin: manual for an API start, attachment for an explicit
+ * asset attachment, or automation for automatic asset selection. Attachment takes
+ * precedence when the same event also matches automation. An existing run retains
+ * its origin.
+ */
+export type DirectiveRunTriggerSource = 'manual' | 'attachment' | 'automation';
 
 export interface RunCreateParams {
   /**
@@ -242,6 +263,7 @@ export declare namespace Runs {
   export {
     type DirectiveNodeState as DirectiveNodeState,
     type DirectiveRun as DirectiveRun,
+    type DirectiveRunTriggerSource as DirectiveRunTriggerSource,
     type DirectiveRunsBasePage as DirectiveRunsBasePage,
     type RunCreateParams as RunCreateParams,
     type RunListParams as RunListParams,

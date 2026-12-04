@@ -1,10 +1,12 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../../core/resource';
+import * as DirectivesAPI from './directives';
 import * as RunsAPI from './runs';
 import {
   DirectiveNodeState,
   DirectiveRun,
+  DirectiveRunTriggerSource,
   DirectiveRunsBasePage,
   RunCreateParams,
   RunListParams,
@@ -36,7 +38,13 @@ export class Directives extends APIResource {
 
   /**
    * Creates a new directive that defines which Robots workflows should run against
-   * Mux assets, and under what resource conditions.
+   * Mux assets, and under what resource conditions. Automation is optional and
+   * disabled by default. When enabled, automation starts this Directive for eligible
+   * new assets when they become ready. Enabling automation does not scan or backfill
+   * the existing asset library. Allow up to one minute for automation changes to
+   * take effect. Disabling automation preserves its conditions. Runs already started
+   * continue and use billable Robots units at the normal workflow rates. Manual
+   * starts and explicit asset attachments are independent of these conditions.
    *
    * @example
    * ```ts
@@ -60,8 +68,9 @@ export class Directives extends APIResource {
   }
 
   /**
-   * Returns active v0 and v1 directive summaries, newest first. Follow each self
-   * link to retrieve the owning-version configuration.
+   * Returns active v0 and v1 Directive summaries, newest first. Entries include
+   * automation settings for v1 Directives and null for v0 Directives. Follow each
+   * self link to retrieve the configuration through its owning API version.
    *
    * @example
    * ```ts
@@ -102,9 +111,42 @@ export class Directives extends APIResource {
   }
 
   /**
+   * Update a v1 Directive name and/or automation atomically. Omitted fields are
+   * preserved, including omitted fields inside automation. Conditions are replaced
+   * as a complete expression; null clears them. Only name and automation are
+   * editable; subject, resources and bindings cannot be edited. Empty update objects
+   * are successful no-ops. Returns the complete Directive. When enabled, automation
+   * starts this Directive for eligible new assets when they become ready. Enabling
+   * automation does not scan or backfill the existing asset library. Allow up to one
+   * minute for automation changes to take effect. Disabling automation preserves its
+   * conditions. Runs already started continue and use billable Robots units at the
+   * normal workflow rates. Manual starts and explicit asset attachments are
+   * independent of these conditions.
+   *
+   * @example
+   * ```ts
+   * const directive = await client.robots.directives.update(
+   *   'x',
+   *   { name: 'Tutorial processing' },
+   * );
+   * ```
+   */
+  update(directiveID: string, body: DirectiveUpdateParams, options?: RequestOptions): APIPromise<Directive> {
+    return (
+      this._client.patch(path`/robots/v1/directives/${directiveID}`, {
+        body,
+        defaultBaseURL: 'https://api.mux.com',
+        ...options,
+      }) as APIPromise<{ data: Directive }>
+    )._thenUnwrap((obj) => obj.data);
+  }
+
+  /**
    * Deletes a directive. After this call, subsequent GET and LIST requests will no
    * longer return it and new directive runs cannot be triggered for it. In-flight
    * runs that have already read the directive config continue to completion.
+   * Deleting a Directive stops future automatic starts. Runs already started
+   * continue and use billable Robots units.
    *
    * @example
    * ```ts
@@ -130,6 +172,16 @@ export interface Directive {
 
   _links: DirectiveLinks;
 
+  /**
+   * When enabled, automation starts this Directive for eligible new assets when they
+   * become ready. Enabling automation does not scan or backfill the existing asset
+   * library. Allow up to one minute for automation changes to take effect. Disabling
+   * automation preserves its conditions. Runs already started continue and use
+   * billable Robots units at the normal workflow rates. Manual starts and explicit
+   * asset attachments are independent of these conditions.
+   */
+  automation: DirectiveAutomation;
+
   bindings: Array<DirectiveBinding>;
 
   /**
@@ -153,6 +205,29 @@ export interface Directive {
    * Last update Unix timestamp in seconds.
    */
   updated_at: number;
+}
+
+/**
+ * When enabled, automation starts this Directive for eligible new assets when they
+ * become ready. Enabling automation does not scan or backfill the existing asset
+ * library. Allow up to one minute for automation changes to take effect. Disabling
+ * automation preserves its conditions. Runs already started continue and use
+ * billable Robots units at the normal workflow rates. Manual starts and explicit
+ * asset attachments are independent of these conditions.
+ */
+export interface DirectiveAutomation {
+  /**
+   * One predicate {field, operator, value}, an AND group {and: [...]}, or an OR
+   * group {or: [...]}. AND requires every child to match; OR requires at least one.
+   * Groups may nest up to three logical levels and contain at most 25 predicates
+   * across the complete expression.
+   */
+  conditions: DirectiveCondition | null;
+
+  /**
+   * Whether automation is enabled for this Directive.
+   */
+  enabled: boolean;
 }
 
 export type DirectiveBinding =
@@ -1187,8 +1262,61 @@ export namespace DirectiveBinding {
   }
 }
 
+/**
+ * One predicate {field, operator, value}, an AND group {and: [...]}, or an OR
+ * group {or: [...]}. AND requires every child to match; OR requires at least one.
+ * Groups may nest up to three logical levels and contain at most 25 predicates
+ * across the complete expression.
+ */
+export type DirectiveCondition =
+  | DirectiveNumberPredicate
+  | DirectiveStringPredicate
+  | DirectiveConditionAnd
+  | DirectiveConditionOr;
+
+export interface DirectiveConditionAnd {
+  /**
+   * Matches when every child condition matches.
+   */
+  and: Array<DirectiveCondition>;
+}
+
+export interface DirectiveConditionOr {
+  /**
+   * Matches when at least one child condition matches.
+   */
+  or: Array<DirectiveCondition>;
+}
+
 export interface DirectiveLinks {
   self: DirectiveSelfLink;
+}
+
+/**
+ * Compares a numeric asset field. Unsupported field and operator combinations are
+ * rejected with 422.
+ */
+export interface DirectiveNumberPredicate {
+  /**
+   * Numeric asset field: duration (seconds, including fractional seconds) or
+   * max_stored_frame_rate (frames per second).
+   */
+  field: string;
+
+  /**
+   * One of equals, not_equals, greater_than, greater_than_or_equal, less_than,
+   * less_than_or_equal, in, not_in. in and not_in take a list of 1–50 values; every
+   * other operator takes a single value. Missing or inapplicable asset fields,
+   * including unknown frame rate, fail every comparison, including not_equals and
+   * not_in.
+   */
+  operator: string;
+
+  /**
+   * Finite nonnegative number, or a list of them for in and not_in. Values are
+   * compared without rounding or unit conversion.
+   */
+  value: number | Array<number>;
 }
 
 export interface DirectiveSelfLink {
@@ -1344,6 +1472,36 @@ export namespace DirectiveShotsResource {
       image_source?: 'create_storyboards' | 'use_shot_midpoint';
     }
   }
+}
+
+/**
+ * Compares a text, ingest type, resolution tier or aspect ratio asset field.
+ * Unsupported field and operator combinations are rejected with 422.
+ */
+export interface DirectiveStringPredicate {
+  /**
+   * Text asset field: meta.title, meta.creator_id, meta.external_id, passthrough,
+   * ingest_type, resolution_tier or aspect_ratio.
+   */
+  field: string;
+
+  /**
+   * One of equals, not_equals, contains, in, not_in. contains applies to the text
+   * fields only. in and not_in take a list of 1–50 values; every other operator
+   * takes a single value. Missing or inapplicable asset fields, including unknown
+   * frame rate, fail every comparison, including not_equals and not_in.
+   */
+  operator: string;
+
+  /**
+   * String, or a list of them for in and not_in. Text fields compare literal,
+   * case-sensitive strings of 1–1024 characters with whitespace preserved and no
+   * Unicode normalization. ingest_type takes on_demand_url, on_demand_direct_upload,
+   * on_demand_clip. resolution_tier takes 720p, 1080p, 1440p, 2160p, audio-only.
+   * aspect_ratio takes a positive integer width:height, each component at most
+   * 4294967295, normalized by greatest common divisor (32:18 becomes 16:9).
+   */
+  value: string | Array<string>;
 }
 
 /**
@@ -1526,6 +1684,16 @@ export interface DirectiveListResponse {
   _links: DirectiveLinks;
 
   /**
+   * When enabled, automation starts this Directive for eligible new assets when they
+   * become ready. Enabling automation does not scan or backfill the existing asset
+   * library. Allow up to one minute for automation changes to take effect. Disabling
+   * automation preserves its conditions. Runs already started continue and use
+   * billable Robots units at the normal workflow rates. Manual starts and explicit
+   * asset attachments are independent of these conditions.
+   */
+  automation: DirectiveAutomation | null;
+
+  /**
    * Creation Unix timestamp in seconds.
    */
   created_at: number;
@@ -1555,34 +1723,117 @@ export interface DirectiveCreateParams {
   subject: DirectiveSubject;
 
   /**
+   * Optional automation settings for a v1 Directive. Omitted settings default to
+   * enabled=false and conditions=null. Null conditions select all eligible new
+   * assets when automation is enabled.
+   */
+  automation?: DirectiveCreateParams.Automation;
+
+  /**
    * Resources required by dependent workflow bindings.
    */
   resources?: Array<DirectiveTrackResource | DirectiveShotsResource>;
 }
 
+export namespace DirectiveCreateParams {
+  /**
+   * Optional automation settings for a v1 Directive. Omitted settings default to
+   * enabled=false and conditions=null. Null conditions select all eligible new
+   * assets when automation is enabled.
+   */
+  export interface Automation {
+    /**
+     * One predicate {field, operator, value}, an AND group {and: [...]}, or an OR
+     * group {or: [...]}. AND requires every child to match; OR requires at least one.
+     * Groups may nest up to three logical levels and contain at most 25 predicates
+     * across the complete expression.
+     */
+    conditions?: DirectivesAPI.DirectiveCondition | null;
+
+    /**
+     * Whether automation is enabled for this Directive.
+     */
+    enabled?: boolean;
+  }
+}
+
 export interface DirectiveListParams extends BasePageParams {}
+
+export interface DirectiveUpdateParams {
+  /**
+   * Partial automation settings. Omit enabled or conditions to preserve the
+   * corresponding saved value. A supplied condition object replaces the entire
+   * expression; null clears filtering and selects all eligible new assets. Disabling
+   * preserves the saved conditions.
+   */
+  automation?: DirectiveUpdateParams.Automation;
+
+  /**
+   * Human-readable directive name.
+   */
+  name?: string;
+}
+
+export namespace DirectiveUpdateParams {
+  /**
+   * Partial automation settings. Omit enabled or conditions to preserve the
+   * corresponding saved value. A supplied condition object replaces the entire
+   * expression; null clears filtering and selects all eligible new assets. Disabling
+   * preserves the saved conditions.
+   */
+  export interface Automation {
+    /**
+     * Null selects all eligible new assets. Otherwise, supply one predicate {field,
+     * operator, value}, an AND group {and: [...]}, or an OR group {or: [...]}. AND
+     * requires every child to match; OR requires at least one. Groups may nest up to
+     * three logical levels and contain at most 25 predicates across the complete
+     * expression. Membership lists contain 1–50 values. Missing or inapplicable asset
+     * fields, including unknown frame rate, fail every comparison, including
+     * not_equals and not_in.
+     */
+    conditions?:
+      | DirectivesAPI.DirectiveNumberPredicate
+      | DirectivesAPI.DirectiveStringPredicate
+      | DirectivesAPI.DirectiveConditionAnd
+      | DirectivesAPI.DirectiveConditionOr
+      | null;
+
+    /**
+     * Whether automation is enabled for this Directive.
+     */
+    enabled?: boolean;
+  }
+}
 
 Directives.Runs = Runs;
 
 export declare namespace Directives {
   export {
     type Directive as Directive,
+    type DirectiveAutomation as DirectiveAutomation,
     type DirectiveBinding as DirectiveBinding,
+    type DirectiveCondition as DirectiveCondition,
+    type DirectiveConditionAnd as DirectiveConditionAnd,
+    type DirectiveConditionOr as DirectiveConditionOr,
     type DirectiveLinks as DirectiveLinks,
+    type DirectiveNumberPredicate as DirectiveNumberPredicate,
     type DirectiveSelfLink as DirectiveSelfLink,
     type DirectiveShotsResource as DirectiveShotsResource,
+    type DirectiveStringPredicate as DirectiveStringPredicate,
     type DirectiveSubject as DirectiveSubject,
     type DirectiveTrackResource as DirectiveTrackResource,
     type DirectiveListResponse as DirectiveListResponse,
     type DirectiveListResponsesBasePage as DirectiveListResponsesBasePage,
     type DirectiveCreateParams as DirectiveCreateParams,
     type DirectiveListParams as DirectiveListParams,
+    type DirectiveUpdateParams as DirectiveUpdateParams,
   };
 
   export {
     Runs as Runs,
     type DirectiveNodeState as DirectiveNodeState,
     type DirectiveRun as DirectiveRun,
+    type DirectiveRunTriggerSource as DirectiveRunTriggerSource,
     type DirectiveRunsBasePage as DirectiveRunsBasePage,
     type RunCreateParams as RunCreateParams,
     type RunListParams as RunListParams,

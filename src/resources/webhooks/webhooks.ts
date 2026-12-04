@@ -3840,6 +3840,14 @@ export interface WebhookDirectiveRun {
    * Bare Mux asset ID targeted by the run.
    */
   subject_id: string;
+
+  /**
+   * Server-managed run origin: manual for an API start, attachment for an explicit
+   * asset attachment, or automation for automatic asset selection. Attachment takes
+   * precedence when the same event also matches automation. An existing run retains
+   * its origin.
+   */
+  trigger_source: 'manual' | 'attachment' | 'automation' | null;
 }
 
 export namespace WebhookDirectiveRun {
