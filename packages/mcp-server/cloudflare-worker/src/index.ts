@@ -94,7 +94,7 @@ const INSTRUCTIONS_FETCH_TIMEOUT_MS = 5000;
 
 function fallbackMcpServer(): McpServer {
   return new McpServer(
-    { name: 'mux', version: '16.4.0' }, // x-release-please-version
+    { name: 'mux', version: '16.5.0' }, // x-release-please-version
     { capabilities: { tools: {}, logging: {} } },
   );
 }
