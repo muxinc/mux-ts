@@ -25,6 +25,7 @@ describe('instantiate client', () => {
       defaultHeaders: { 'X-My-Default-Header': '2' },
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
     });
 
     test('they are used in the request', async () => {
@@ -93,6 +94,7 @@ describe('instantiate client', () => {
         logLevel: 'debug',
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
 
       await forceAPIResponseForClient(client);
@@ -100,7 +102,11 @@ describe('instantiate client', () => {
     });
 
     test('default logLevel is warn', async () => {
-      const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+      const client = new Mux({
+        tokenId: 'my token id',
+        tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
+      });
       expect(client.logLevel).toBe('warn');
     });
 
@@ -118,6 +124,7 @@ describe('instantiate client', () => {
         logLevel: 'info',
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
 
       await forceAPIResponseForClient(client);
@@ -138,6 +145,7 @@ describe('instantiate client', () => {
         logger: logger,
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.logLevel).toBe('debug');
 
@@ -159,6 +167,7 @@ describe('instantiate client', () => {
         logger: logger,
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.logLevel).toBe('warn');
       expect(warnMock).toHaveBeenCalledWith(
@@ -181,6 +190,7 @@ describe('instantiate client', () => {
         logLevel: 'off',
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
 
       await forceAPIResponseForClient(client);
@@ -202,6 +212,7 @@ describe('instantiate client', () => {
         logLevel: 'debug',
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.logLevel).toBe('debug');
       expect(warnMock).not.toHaveBeenCalled();
@@ -215,6 +226,7 @@ describe('instantiate client', () => {
         defaultQuery: { apiVersion: 'foo' },
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.buildURL('/foo', null)).toEqual('http://localhost:5000/foo?apiVersion=foo');
     });
@@ -225,6 +237,7 @@ describe('instantiate client', () => {
         defaultQuery: { apiVersion: 'foo', hello: 'world' },
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.buildURL('/foo', null)).toEqual('http://localhost:5000/foo?apiVersion=foo&hello=world');
     });
@@ -235,6 +248,7 @@ describe('instantiate client', () => {
         defaultQuery: { hello: 'world' },
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.buildURL('/foo', { hello: undefined })).toEqual('http://localhost:5000/foo');
     });
@@ -245,6 +259,7 @@ describe('instantiate client', () => {
       baseURL: 'http://localhost:5000/',
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: (url) => {
         return Promise.resolve(
           new Response(JSON.stringify({ url, custom: true }), {
@@ -264,6 +279,7 @@ describe('instantiate client', () => {
       baseURL: 'http://localhost:5000/',
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: defaultFetch,
     });
   });
@@ -273,6 +289,7 @@ describe('instantiate client', () => {
       baseURL: process.env['TEST_API_BASE_URL'] ?? 'http://127.0.0.1:4010',
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: (...args) => {
         return new Promise((resolve, reject) =>
           setTimeout(
@@ -306,6 +323,7 @@ describe('instantiate client', () => {
       baseURL: 'http://localhost:5000/',
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: testFetch,
     });
 
@@ -319,6 +337,7 @@ describe('instantiate client', () => {
         baseURL: 'http://localhost:5000/custom/path/',
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.buildURL('/foo', null)).toEqual('http://localhost:5000/custom/path/foo');
     });
@@ -328,6 +347,7 @@ describe('instantiate client', () => {
         baseURL: 'http://localhost:5000/custom/path',
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.buildURL('/foo', null)).toEqual('http://localhost:5000/custom/path/foo');
     });
@@ -341,30 +361,47 @@ describe('instantiate client', () => {
         baseURL: 'https://example.com',
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
       expect(client.baseURL).toEqual('https://example.com');
     });
 
     test('env variable', () => {
       process.env['MUX_BASE_URL'] = 'https://example.com/from_env';
-      const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+      const client = new Mux({
+        tokenId: 'my token id',
+        tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
+      });
       expect(client.baseURL).toEqual('https://example.com/from_env');
     });
 
     test('empty env variable', () => {
       process.env['MUX_BASE_URL'] = ''; // empty
-      const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+      const client = new Mux({
+        tokenId: 'my token id',
+        tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
+      });
       expect(client.baseURL).toEqual('https://api.mux.com');
     });
 
     test('blank env variable', () => {
       process.env['MUX_BASE_URL'] = '  '; // blank
-      const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+      const client = new Mux({
+        tokenId: 'my token id',
+        tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
+      });
       expect(client.baseURL).toEqual('https://api.mux.com');
     });
 
     test('in request options', () => {
-      const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+      const client = new Mux({
+        tokenId: 'my token id',
+        tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
+      });
       expect(client.buildURL('/foo', null, 'http://localhost:5000/option')).toEqual(
         'http://localhost:5000/option/foo',
       );
@@ -374,6 +411,7 @@ describe('instantiate client', () => {
       const client = new Mux({
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
         baseURL: 'http://localhost:5000/client',
       });
       expect(client.buildURL('/foo', null, 'http://localhost:5000/option')).toEqual(
@@ -383,7 +421,11 @@ describe('instantiate client', () => {
 
     test('in request options overridden by env variable', () => {
       process.env['MUX_BASE_URL'] = 'http://localhost:5000/env';
-      const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+      const client = new Mux({
+        tokenId: 'my token id',
+        tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
+      });
       expect(client.buildURL('/foo', null, 'http://localhost:5000/option')).toEqual(
         'http://localhost:5000/env/foo',
       );
@@ -395,11 +437,16 @@ describe('instantiate client', () => {
       maxRetries: 4,
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
     });
     expect(client.maxRetries).toEqual(4);
 
     // default
-    const client2 = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+    const client2 = new Mux({
+      tokenId: 'my token id',
+      tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
+    });
     expect(client2.maxRetries).toEqual(2);
   });
 
@@ -410,6 +457,7 @@ describe('instantiate client', () => {
         maxRetries: 3,
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
 
       const newClient = client.withOptions({
@@ -437,6 +485,7 @@ describe('instantiate client', () => {
         defaultQuery: { 'test-param': 'test-value' },
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
 
       const newClient = client.withOptions({
@@ -456,6 +505,7 @@ describe('instantiate client', () => {
         timeout: 1000,
         tokenId: 'my token id',
         tokenSecret: 'my secret',
+        authorizationToken: 'my authorization token',
       });
 
       // Modify the client properties directly after creation
@@ -486,23 +536,35 @@ describe('instantiate client', () => {
     // set options via env var
     process.env['MUX_TOKEN_ID'] = 'my token id';
     process.env['MUX_TOKEN_SECRET'] = 'my secret';
+    process.env['MUX_AUTHORIZATION_TOKEN'] = 'my authorization token';
     const client = new Mux();
     expect(client.tokenId).toBe('my token id');
     expect(client.tokenSecret).toBe('my secret');
+    expect(client.authorizationToken).toBe('my authorization token');
   });
 
   test('with overridden environment variable arguments', () => {
     // set options via env var
     process.env['MUX_TOKEN_ID'] = 'another my token id';
     process.env['MUX_TOKEN_SECRET'] = 'another my secret';
-    const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+    process.env['MUX_AUTHORIZATION_TOKEN'] = 'another my authorization token';
+    const client = new Mux({
+      tokenId: 'my token id',
+      tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
+    });
     expect(client.tokenId).toBe('my token id');
     expect(client.tokenSecret).toBe('my secret');
+    expect(client.authorizationToken).toBe('my authorization token');
   });
 });
 
 describe('request building', () => {
-  const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+  const client = new Mux({
+    tokenId: 'my token id',
+    tokenSecret: 'my secret',
+    authorizationToken: 'my authorization token',
+  });
 
   describe('custom headers', () => {
     test('handles undefined', async () => {
@@ -521,7 +583,11 @@ describe('request building', () => {
 });
 
 describe('default encoder', () => {
-  const client = new Mux({ tokenId: 'my token id', tokenSecret: 'my secret' });
+  const client = new Mux({
+    tokenId: 'my token id',
+    tokenSecret: 'my secret',
+    authorizationToken: 'my authorization token',
+  });
 
   class Serializable {
     toJSON() {
@@ -609,6 +675,7 @@ describe('retries', () => {
     const client = new Mux({
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       timeout: 10,
       fetch: testFetch,
     });
@@ -644,6 +711,7 @@ describe('retries', () => {
     const client = new Mux({
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: testFetch,
       maxRetries: 4,
     });
@@ -673,6 +741,7 @@ describe('retries', () => {
     const client = new Mux({
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: testFetch,
       maxRetries: 4,
     });
@@ -707,6 +776,7 @@ describe('retries', () => {
     const client = new Mux({
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: testFetch,
       maxRetries: 4,
       defaultHeaders: { 'X-Stainless-Retry-Count': null },
@@ -741,6 +811,7 @@ describe('retries', () => {
     const client = new Mux({
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: testFetch,
       maxRetries: 4,
     });
@@ -776,6 +847,7 @@ describe('retries', () => {
     const client = new Mux({
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: testFetch,
     });
 
@@ -810,6 +882,7 @@ describe('retries', () => {
     const client = new Mux({
       tokenId: 'my token id',
       tokenSecret: 'my secret',
+      authorizationToken: 'my authorization token',
       fetch: testFetch,
     });
 

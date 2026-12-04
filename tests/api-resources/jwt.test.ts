@@ -6,6 +6,7 @@ import { createPrivateKey } from 'node:crypto';
 const client = new Mux({
   tokenId: 'my token id',
   tokenSecret: 'my secret',
+  authorizationToken: 'my authorization token',
   jwtSigningKey: null,
   jwtPrivateKey: null,
   baseURL: process.env['TEST_API_BASE_URL'] ?? 'http://127.0.0.1:4010',

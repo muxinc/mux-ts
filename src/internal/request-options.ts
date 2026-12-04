@@ -75,6 +75,8 @@ export type RequestOptions = {
    */
   defaultBaseURL?: string | undefined;
 
+  __security?: { accessTokenAuth?: boolean; authorizationTokenAuth?: boolean };
+
   __binaryResponse?: boolean | undefined;
 };
 

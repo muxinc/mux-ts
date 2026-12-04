@@ -7,6 +7,7 @@ import Mux from '@mux/ts';
 const client = new Mux({
   tokenId: 'my token id',
   tokenSecret: 'my secret',
+  authorizationToken: 'my authorization token',
   baseURL: process.env['TEST_API_BASE_URL'] ?? 'http://127.0.0.1:4010',
 });
 

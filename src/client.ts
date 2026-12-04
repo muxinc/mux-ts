@@ -284,27 +284,17 @@ export class Mux {
   }
 
   protected validateHeaders({ values, nulls }: NullableHeaders) {
-    if (this.tokenId && this.tokenSecret && values.get('authorization')) {
-      return;
-    }
-    if (nulls.has('authorization')) {
-      return;
-    }
-
-    if (this.authorizationToken && values.get('authorization')) {
-      return;
-    }
-    if (nulls.has('authorization')) {
-      return;
-    }
-
-    throw new Error(
-      'Could not resolve authentication method. Expected either tokenId, tokenSecret or authorizationToken to be set. Or for one of the "Authorization" or "Authorization" headers to be explicitly omitted',
-    );
+    return;
   }
 
-  protected async authHeaders(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
-    return buildHeaders([await this.accessTokenAuth(opts), await this.authorizationTokenAuth(opts)]);
+  protected async authHeaders(
+    opts: FinalRequestOptions,
+    schemes: { accessTokenAuth?: boolean; authorizationTokenAuth?: boolean },
+  ): Promise<NullableHeaders | undefined> {
+    return buildHeaders([
+      schemes.accessTokenAuth ? await this.accessTokenAuth(opts) : null,
+      schemes.authorizationTokenAuth ? await this.authorizationTokenAuth(opts) : null,
+    ]);
   }
 
   protected async accessTokenAuth(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
@@ -775,7 +765,10 @@ export class Mux {
         ...(options.timeout ? { 'X-Stainless-Timeout': String(Math.trunc(options.timeout / 1000)) } : {}),
         ...getPlatformHeaders(),
       },
-      await this.authHeaders(options),
+      await this.authHeaders(
+        options,
+        options.__security ?? { accessTokenAuth: true, authorizationTokenAuth: true },
+      ),
       this._options.defaultHeaders,
       bodyHeaders,
       options.headers,

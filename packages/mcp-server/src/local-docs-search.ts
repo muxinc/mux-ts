@@ -3745,16 +3745,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.thumbnail',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.video.playback.thumbnail('PLAYBACK_ID', 'jpg');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst response = await client.video.playback.thumbnail('PLAYBACK_ID', 'jpg');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
       },
       http: {
-        example:
-          'curl https://image.mux.com/$PLAYBACK_ID/thumbnail.$EXTENSION \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://image.mux.com/$PLAYBACK_ID/thumbnail.$EXTENSION',
       },
       python: {
         method: 'video.playback.thumbnail',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.video.playback.thumbnail(\n    playback_id="PLAYBACK_ID",\n    extension="jpg",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
+          'from mux_python import Mux\n\nclient = Mux()\nresponse = client.video.playback.thumbnail(\n    playback_id="PLAYBACK_ID",\n    extension="jpg",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
       },
       java: {
         method: 'video().playback().thumbnail',
@@ -3769,17 +3768,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.Thumbnail',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tresponse, err := client.Video.Playback.Thumbnail(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackThumbnailParamsExtensionJpg,\n\t\tvideo.PlaybackThumbnailParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tresponse, err := client.Video.Playback.Thumbnail(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackThumbnailParamsExtensionJpg,\n\t\tvideo.PlaybackThumbnailParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
       },
       ruby: {
         method: 'video.playback.thumbnail',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nresponse = mux.video.playback.thumbnail("PLAYBACK_ID", :jpg)\n\nputs(response)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nresponse = mux.video.playback.thumbnail("PLAYBACK_ID", :jpg)\n\nputs(response)',
       },
       php: {
         method: 'video->playback->thumbnail',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$response = $client->video->playback->thumbnail(\n  'PLAYBACK_ID',\n  'jpg',\n  token: 'token',\n  fitMode: 'preserve',\n  flipH: true,\n  flipV: true,\n  height: 0,\n  latest: true,\n  programTime: 0,\n  rotate: 90,\n  time: 0,\n  width: 0,\n);\n\nvar_dump($response);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$response = $client->video->playback->thumbnail(\n  'PLAYBACK_ID',\n  'jpg',\n  token: 'token',\n  fitMode: 'preserve',\n  flipH: true,\n  flipV: true,\n  height: 0,\n  latest: true,\n  programTime: 0,\n  rotate: 90,\n  time: 0,\n  width: 0,\n);\n\nvar_dump($response);",
       },
       csharp: {
         method: 'Video.Playback.Thumbnail',
@@ -3814,16 +3813,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.animated',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.video.playback.animated('PLAYBACK_ID', 'gif');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst response = await client.video.playback.animated('PLAYBACK_ID', 'gif');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
       },
       http: {
-        example:
-          'curl https://image.mux.com/$PLAYBACK_ID/animated.$EXTENSION \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://image.mux.com/$PLAYBACK_ID/animated.$EXTENSION',
       },
       python: {
         method: 'video.playback.animated',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.video.playback.animated(\n    playback_id="PLAYBACK_ID",\n    extension="gif",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
+          'from mux_python import Mux\n\nclient = Mux()\nresponse = client.video.playback.animated(\n    playback_id="PLAYBACK_ID",\n    extension="gif",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
       },
       java: {
         method: 'video().playback().animated',
@@ -3838,17 +3836,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.Animated',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tresponse, err := client.Video.Playback.Animated(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackAnimatedParamsExtensionGif,\n\t\tvideo.PlaybackAnimatedParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tresponse, err := client.Video.Playback.Animated(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackAnimatedParamsExtensionGif,\n\t\tvideo.PlaybackAnimatedParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
       },
       ruby: {
         method: 'video.playback.animated',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nresponse = mux.video.playback.animated("PLAYBACK_ID", :gif)\n\nputs(response)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nresponse = mux.video.playback.animated("PLAYBACK_ID", :gif)\n\nputs(response)',
       },
       php: {
         method: 'video->playback->animated',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$response = $client->video->playback->animated(\n  'PLAYBACK_ID',\n  'gif',\n  token: 'token',\n  end: 0,\n  fps: 0,\n  height: 0,\n  start: 0,\n  width: 0,\n);\n\nvar_dump($response);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$response = $client->video->playback->animated(\n  'PLAYBACK_ID',\n  'gif',\n  token: 'token',\n  end: 0,\n  fps: 0,\n  height: 0,\n  start: 0,\n  width: 0,\n);\n\nvar_dump($response);",
       },
       csharp: {
         method: 'Video.Playback.Animated',
@@ -3882,16 +3880,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.storyboard',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.video.playback.storyboard('PLAYBACK_ID', 'jpg');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst response = await client.video.playback.storyboard('PLAYBACK_ID', 'jpg');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
       },
       http: {
-        example:
-          'curl https://image.mux.com/$PLAYBACK_ID/storyboard.$EXTENSION \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://image.mux.com/$PLAYBACK_ID/storyboard.$EXTENSION',
       },
       python: {
         method: 'video.playback.storyboard',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.video.playback.storyboard(\n    playback_id="PLAYBACK_ID",\n    extension="jpg",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
+          'from mux_python import Mux\n\nclient = Mux()\nresponse = client.video.playback.storyboard(\n    playback_id="PLAYBACK_ID",\n    extension="jpg",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
       },
       java: {
         method: 'video().playback().storyboard',
@@ -3906,17 +3903,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.Storyboard',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tresponse, err := client.Video.Playback.Storyboard(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackStoryboardParamsExtensionJpg,\n\t\tvideo.PlaybackStoryboardParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tresponse, err := client.Video.Playback.Storyboard(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackStoryboardParamsExtensionJpg,\n\t\tvideo.PlaybackStoryboardParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
       },
       ruby: {
         method: 'video.playback.storyboard',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nresponse = mux.video.playback.storyboard("PLAYBACK_ID", :jpg)\n\nputs(response)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nresponse = mux.video.playback.storyboard("PLAYBACK_ID", :jpg)\n\nputs(response)',
       },
       php: {
         method: 'video->playback->storyboard',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$response = $client->video->playback->storyboard(\n  'PLAYBACK_ID',\n  'jpg',\n  token: 'token',\n  assetEndTime: 0,\n  assetStartTime: 0,\n  programEndTime: 0,\n  programStartTime: 0,\n);\n\nvar_dump($response);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$response = $client->video->playback->storyboard(\n  'PLAYBACK_ID',\n  'jpg',\n  token: 'token',\n  assetEndTime: 0,\n  assetStartTime: 0,\n  programEndTime: 0,\n  programStartTime: 0,\n);\n\nvar_dump($response);",
       },
       csharp: {
         method: 'Video.Playback.Storyboard',
@@ -3949,16 +3946,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.storyboardVtt',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.video.playback.storyboardVtt('PLAYBACK_ID');\n\nconsole.log(response);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst response = await client.video.playback.storyboardVtt('PLAYBACK_ID');\n\nconsole.log(response);",
       },
       http: {
-        example:
-          'curl https://image.mux.com/$PLAYBACK_ID/storyboard.vtt \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://image.mux.com/$PLAYBACK_ID/storyboard.vtt',
       },
       python: {
         method: 'video.playback.storyboard_vtt',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.video.playback.storyboard_vtt(\n    playback_id="PLAYBACK_ID",\n)\nprint(response)',
+          'from mux_python import Mux\n\nclient = Mux()\nresponse = client.video.playback.storyboard_vtt(\n    playback_id="PLAYBACK_ID",\n)\nprint(response)',
       },
       java: {
         method: 'video().playback().storyboardVtt',
@@ -3973,17 +3969,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.StoryboardVtt',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tresponse, err := client.Video.Playback.StoryboardVtt(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackStoryboardVttParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tresponse, err := client.Video.Playback.StoryboardVtt(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackStoryboardVttParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
       },
       ruby: {
         method: 'video.playback.storyboard_vtt',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nresponse = mux.video.playback.storyboard_vtt("PLAYBACK_ID")\n\nputs(response)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nresponse = mux.video.playback.storyboard_vtt("PLAYBACK_ID")\n\nputs(response)',
       },
       php: {
         method: 'video->playback->storyboardVtt',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$response = $client->video->playback->storyboardVtt(\n  'PLAYBACK_ID',\n  token: 'token',\n  assetEndTime: 0,\n  assetStartTime: 0,\n  programEndTime: 0,\n  programStartTime: 0,\n);\n\nvar_dump($response);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$response = $client->video->playback->storyboardVtt(\n  'PLAYBACK_ID',\n  token: 'token',\n  assetEndTime: 0,\n  assetStartTime: 0,\n  programEndTime: 0,\n  programStartTime: 0,\n);\n\nvar_dump($response);",
       },
       csharp: {
         method: 'Video.Playback.StoryboardVtt',
@@ -4018,16 +4014,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.storyboardMeta',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst storyboardMetadata = await client.video.playback.storyboardMeta('PLAYBACK_ID');\n\nconsole.log(storyboardMetadata.tile_width);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst storyboardMetadata = await client.video.playback.storyboardMeta('PLAYBACK_ID');\n\nconsole.log(storyboardMetadata.tile_width);",
       },
       http: {
-        example:
-          'curl https://image.mux.com/$PLAYBACK_ID/storyboard.json \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://image.mux.com/$PLAYBACK_ID/storyboard.json',
       },
       python: {
         method: 'video.playback.storyboard_meta',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nstoryboard_metadata = client.video.playback.storyboard_meta(\n    playback_id="PLAYBACK_ID",\n)\nprint(storyboard_metadata.tile_width)',
+          'from mux_python import Mux\n\nclient = Mux()\nstoryboard_metadata = client.video.playback.storyboard_meta(\n    playback_id="PLAYBACK_ID",\n)\nprint(storyboard_metadata.tile_width)',
       },
       java: {
         method: 'video().playback().storyboardMeta',
@@ -4042,17 +4037,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.StoryboardMeta',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tstoryboardMetadata, err := client.Video.Playback.StoryboardMeta(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackStoryboardMetaParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", storyboardMetadata.TileWidth)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tstoryboardMetadata, err := client.Video.Playback.StoryboardMeta(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackStoryboardMetaParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", storyboardMetadata.TileWidth)\n}\n',
       },
       ruby: {
         method: 'video.playback.storyboard_meta',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nstoryboard_metadata = mux.video.playback.storyboard_meta("PLAYBACK_ID")\n\nputs(storyboard_metadata)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nstoryboard_metadata = mux.video.playback.storyboard_meta("PLAYBACK_ID")\n\nputs(storyboard_metadata)',
       },
       php: {
         method: 'video->playback->storyboardMeta',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$storyboardMetadata = $client->video->playback->storyboardMeta(\n  'PLAYBACK_ID',\n  token: 'token',\n  assetEndTime: 0,\n  assetStartTime: 0,\n  format: 'jpg',\n  programEndTime: 0,\n  programStartTime: 0,\n);\n\nvar_dump($storyboardMetadata);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$storyboardMetadata = $client->video->playback->storyboardMeta(\n  'PLAYBACK_ID',\n  token: 'token',\n  assetEndTime: 0,\n  assetStartTime: 0,\n  format: 'jpg',\n  programEndTime: 0,\n  programStartTime: 0,\n);\n\nvar_dump($storyboardMetadata);",
       },
       csharp: {
         method: 'Video.Playback.StoryboardMeta',
@@ -4092,15 +4087,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.hls',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.video.playback.hls('PLAYBACK_ID');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst response = await client.video.playback.hls('PLAYBACK_ID');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
       },
       http: {
-        example: 'curl https://stream.mux.com/$PLAYBACK_ID.m3u8 \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://stream.mux.com/$PLAYBACK_ID.m3u8',
       },
       python: {
         method: 'video.playback.hls',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.video.playback.hls(\n    playback_id="PLAYBACK_ID",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
+          'from mux_python import Mux\n\nclient = Mux()\nresponse = client.video.playback.hls(\n    playback_id="PLAYBACK_ID",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
       },
       java: {
         method: 'video().playback().hls',
@@ -4115,17 +4110,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.Hls',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tresponse, err := client.Video.Playback.Hls(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackHlsParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tresponse, err := client.Video.Playback.Hls(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackHlsParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
       },
       ruby: {
         method: 'video.playback.hls',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nresponse = mux.video.playback.hls("PLAYBACK_ID")\n\nputs(response)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nresponse = mux.video.playback.hls("PLAYBACK_ID")\n\nputs(response)',
       },
       php: {
         method: 'video->playback->hls',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$response = $client->video->playback->hls(\n  'PLAYBACK_ID',\n  token: 'token',\n  assetEndTime: 0,\n  assetStartTime: 0,\n  defaultSubtitlesLang: 'default_subtitles_lang',\n  excludePdt: true,\n  maxResolution: '270p',\n  minResolution: '270p',\n  programEndTime: 0,\n  programStartTime: 0,\n  redundantStreams: true,\n  renditionOrder: 'desc',\n  rokuTrickPlay: true,\n);\n\nvar_dump($response);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$response = $client->video->playback->hls(\n  'PLAYBACK_ID',\n  token: 'token',\n  assetEndTime: 0,\n  assetStartTime: 0,\n  defaultSubtitlesLang: 'default_subtitles_lang',\n  excludePdt: true,\n  maxResolution: '270p',\n  minResolution: '270p',\n  programEndTime: 0,\n  programStartTime: 0,\n  redundantStreams: true,\n  renditionOrder: 'desc',\n  rokuTrickPlay: true,\n);\n\nvar_dump($response);",
       },
       csharp: {
         method: 'Video.Playback.Hls',
@@ -4155,16 +4150,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.staticRendition',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.video.playback.staticRendition('PLAYBACK_ID', 'capped-1080p.mp4');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst response = await client.video.playback.staticRendition('PLAYBACK_ID', 'capped-1080p.mp4');\n\nconsole.log(response);\n\nconst content = await response.blob();\nconsole.log(content);",
       },
       http: {
-        example:
-          'curl https://stream.mux.com/$PLAYBACK_ID/$FILENAME \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://stream.mux.com/$PLAYBACK_ID/$FILENAME',
       },
       python: {
         method: 'video.playback.static_rendition',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.video.playback.static_rendition(\n    playback_id="PLAYBACK_ID",\n    filename="capped-1080p.mp4",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
+          'from mux_python import Mux\n\nclient = Mux()\nresponse = client.video.playback.static_rendition(\n    playback_id="PLAYBACK_ID",\n    filename="capped-1080p.mp4",\n)\nprint(response)\ncontent = response.read()\nprint(content)',
       },
       java: {
         method: 'video().playback().staticRendition',
@@ -4179,17 +4173,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.StaticRendition',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tresponse, err := client.Video.Playback.StaticRendition(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackStaticRenditionParamsFilenameCapped1080pMP4,\n\t\tvideo.PlaybackStaticRenditionParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tresponse, err := client.Video.Playback.StaticRendition(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\tvideo.PlaybackStaticRenditionParamsFilenameCapped1080pMP4,\n\t\tvideo.PlaybackStaticRenditionParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
       },
       ruby: {
         method: 'video.playback.static_rendition',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nresponse = mux.video.playback.static_rendition("PLAYBACK_ID", :"capped-1080p.mp4")\n\nputs(response)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nresponse = mux.video.playback.static_rendition("PLAYBACK_ID", :"capped-1080p.mp4")\n\nputs(response)',
       },
       php: {
         method: 'video->playback->staticRendition',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$response = $client->video->playback->staticRendition(\n  'PLAYBACK_ID', 'capped-1080p.mp4', token: 'token'\n);\n\nvar_dump($response);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$response = $client->video->playback->staticRendition(\n  'PLAYBACK_ID', 'capped-1080p.mp4', token: 'token'\n);\n\nvar_dump($response);",
       },
       csharp: {
         method: 'Video.Playback.StaticRendition',
@@ -4214,16 +4208,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.track',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.video.playback.track('PLAYBACK_ID', 'TRACK_ID');\n\nconsole.log(response);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst response = await client.video.playback.track('PLAYBACK_ID', 'TRACK_ID');\n\nconsole.log(response);",
       },
       http: {
-        example:
-          'curl https://stream.mux.com/$PLAYBACK_ID/text/$TRACK_ID.vtt \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://stream.mux.com/$PLAYBACK_ID/text/$TRACK_ID.vtt',
       },
       python: {
         method: 'video.playback.track',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.video.playback.track(\n    playback_id="PLAYBACK_ID",\n    track_id="TRACK_ID",\n)\nprint(response)',
+          'from mux_python import Mux\n\nclient = Mux()\nresponse = client.video.playback.track(\n    playback_id="PLAYBACK_ID",\n    track_id="TRACK_ID",\n)\nprint(response)',
       },
       java: {
         method: 'video().playback().track',
@@ -4238,17 +4231,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.Track',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tresponse, err := client.Video.Playback.Track(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\t"TRACK_ID",\n\t\tvideo.PlaybackTrackParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tresponse, err := client.Video.Playback.Track(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\t"TRACK_ID",\n\t\tvideo.PlaybackTrackParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
       },
       ruby: {
         method: 'video.playback.track',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nresponse = mux.video.playback.track("PLAYBACK_ID", "TRACK_ID")\n\nputs(response)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nresponse = mux.video.playback.track("PLAYBACK_ID", "TRACK_ID")\n\nputs(response)',
       },
       php: {
         method: 'video->playback->track',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$response = $client->video->playback->track(\n  'PLAYBACK_ID', 'TRACK_ID', token: 'token'\n);\n\nvar_dump($response);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$response = $client->video->playback->track(\n  'PLAYBACK_ID', 'TRACK_ID', token: 'token'\n);\n\nvar_dump($response);",
       },
       csharp: {
         method: 'Video.Playback.Track',
@@ -4274,16 +4267,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.transcript',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.video.playback.transcript('PLAYBACK_ID', 'TRACK_ID');\n\nconsole.log(response);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst response = await client.video.playback.transcript('PLAYBACK_ID', 'TRACK_ID');\n\nconsole.log(response);",
       },
       http: {
-        example:
-          'curl https://stream.mux.com/$PLAYBACK_ID/text/$TRACK_ID.txt \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://stream.mux.com/$PLAYBACK_ID/text/$TRACK_ID.txt',
       },
       python: {
         method: 'video.playback.transcript',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.video.playback.transcript(\n    playback_id="PLAYBACK_ID",\n    track_id="TRACK_ID",\n)\nprint(response)',
+          'from mux_python import Mux\n\nclient = Mux()\nresponse = client.video.playback.transcript(\n    playback_id="PLAYBACK_ID",\n    track_id="TRACK_ID",\n)\nprint(response)',
       },
       java: {
         method: 'video().playback().transcript',
@@ -4298,17 +4290,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.Transcript',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\tresponse, err := client.Video.Playback.Transcript(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\t"TRACK_ID",\n\t\tvideo.PlaybackTranscriptParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\tresponse, err := client.Video.Playback.Transcript(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\t"TRACK_ID",\n\t\tvideo.PlaybackTranscriptParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
       },
       ruby: {
         method: 'video.playback.transcript',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nresponse = mux.video.playback.transcript("PLAYBACK_ID", "TRACK_ID")\n\nputs(response)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nresponse = mux.video.playback.transcript("PLAYBACK_ID", "TRACK_ID")\n\nputs(response)',
       },
       php: {
         method: 'video->playback->transcript',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$response = $client->video->playback->transcript(\n  'PLAYBACK_ID', 'TRACK_ID', token: 'token'\n);\n\nvar_dump($response);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$response = $client->video->playback->transcript(\n  'PLAYBACK_ID', 'TRACK_ID', token: 'token'\n);\n\nvar_dump($response);",
       },
       csharp: {
         method: 'Video.Playback.Transcript',
@@ -4335,16 +4327,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.video.playback.chapters',
         example:
-          "import Mux from '@mux/ts';\n\nconst client = new Mux({\n  tokenId: process.env['MUX_TOKEN_ID'], // This is the default and can be omitted\n  tokenSecret: process.env['MUX_TOKEN_SECRET'], // This is the default and can be omitted\n});\n\nconst hlsChapters = await client.video.playback.chapters('PLAYBACK_ID', 'TRACK_ID');\n\nconsole.log(hlsChapters);",
+          "import Mux from '@mux/ts';\n\nconst client = new Mux();\n\nconst hlsChapters = await client.video.playback.chapters('PLAYBACK_ID', 'TRACK_ID');\n\nconsole.log(hlsChapters);",
       },
       http: {
-        example:
-          'curl https://stream.mux.com/$PLAYBACK_ID/chapters/$TRACK_ID.json \\\n    -u "$MUX_TOKEN_ID:MUX_TOKEN_SECRET"',
+        example: 'curl https://stream.mux.com/$PLAYBACK_ID/chapters/$TRACK_ID.json',
       },
       python: {
         method: 'video.playback.chapters',
         example:
-          'import os\nfrom mux_python import Mux\n\nclient = Mux(\n    token_id=os.environ.get("MUX_TOKEN_ID"),  # This is the default and can be omitted\n    token_secret=os.environ.get("MUX_TOKEN_SECRET"),  # This is the default and can be omitted\n)\nhls_chapters = client.video.playback.chapters(\n    playback_id="PLAYBACK_ID",\n    track_id="TRACK_ID",\n)\nprint(hls_chapters)',
+          'from mux_python import Mux\n\nclient = Mux()\nhls_chapters = client.video.playback.chapters(\n    playback_id="PLAYBACK_ID",\n    track_id="TRACK_ID",\n)\nprint(hls_chapters)',
       },
       java: {
         method: 'video().playback().chapters',
@@ -4359,17 +4350,17 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       go: {
         method: 'client.Video.Playback.Chapters',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/option"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient(\n\t\toption.WithTokenId("my token id"),\n\t\toption.WithTokenSecret("my secret"),\n\t)\n\thlsChapters, err := client.Video.Playback.Chapters(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\t"TRACK_ID",\n\t\tvideo.PlaybackChaptersParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", hlsChapters)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/muxinc/mux-go"\n\t"github.com/muxinc/mux-go/video"\n)\n\nfunc main() {\n\tclient := muxgo.NewClient()\n\thlsChapters, err := client.Video.Playback.Chapters(\n\t\tcontext.TODO(),\n\t\t"PLAYBACK_ID",\n\t\t"TRACK_ID",\n\t\tvideo.PlaybackChaptersParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", hlsChapters)\n}\n',
       },
       ruby: {
         method: 'video.playback.chapters',
         example:
-          'require "mux_ruby"\n\nmux = MuxRuby::Client.new(token_id: "my token id", token_secret: "my secret")\n\nhls_chapters = mux.video.playback.chapters("PLAYBACK_ID", "TRACK_ID")\n\nputs(hls_chapters)',
+          'require "mux_ruby"\n\nmux = MuxRuby::Client.new\n\nhls_chapters = mux.video.playback.chapters("PLAYBACK_ID", "TRACK_ID")\n\nputs(hls_chapters)',
       },
       php: {
         method: 'video->playback->chapters',
         example:
-          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client(tokenId: 'my token id', tokenSecret: 'my secret');\n\n$hlsChapters = $client->video->playback->chapters(\n  'PLAYBACK_ID', 'TRACK_ID', token: 'token'\n);\n\nvar_dump($hlsChapters);",
+          "<?php\n\nrequire_once dirname(__DIR__) . '/vendor/autoload.php';\n\n$client = new Client();\n\n$hlsChapters = $client->video->playback->chapters(\n  'PLAYBACK_ID', 'TRACK_ID', token: 'token'\n);\n\nvar_dump($hlsChapters);",
       },
       csharp: {
         method: 'Video.Playback.Chapters',

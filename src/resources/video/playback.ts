@@ -33,6 +33,7 @@ export class Playback extends APIResource {
       defaultBaseURL: 'https://image.mux.com',
       ...options,
       headers: buildHeaders([{ Accept: 'application/binary' }, options?.headers]),
+      __security: {},
       __binaryResponse: true,
     });
   }
@@ -63,6 +64,7 @@ export class Playback extends APIResource {
       defaultBaseURL: 'https://image.mux.com',
       ...options,
       headers: buildHeaders([{ Accept: 'application/binary' }, options?.headers]),
+      __security: {},
       __binaryResponse: true,
     });
   }
@@ -93,6 +95,7 @@ export class Playback extends APIResource {
       defaultBaseURL: 'https://image.mux.com',
       ...options,
       headers: buildHeaders([{ Accept: 'application/binary' }, options?.headers]),
+      __security: {},
       __binaryResponse: true,
     });
   }
@@ -119,6 +122,7 @@ export class Playback extends APIResource {
       defaultBaseURL: 'https://image.mux.com',
       ...options,
       headers: buildHeaders([{ Accept: 'text/vtt' }, options?.headers]),
+      __security: {},
     });
   }
 
@@ -142,6 +146,7 @@ export class Playback extends APIResource {
       query,
       defaultBaseURL: 'https://image.mux.com',
       ...options,
+      __security: {},
     });
   }
 
@@ -170,6 +175,7 @@ export class Playback extends APIResource {
       defaultBaseURL: 'https://stream.mux.com',
       ...options,
       headers: buildHeaders([{ Accept: 'application/vnd.apple.mpegurl' }, options?.headers]),
+      __security: {},
       __binaryResponse: true,
     });
   }
@@ -202,6 +208,7 @@ export class Playback extends APIResource {
       defaultBaseURL: 'https://stream.mux.com',
       ...options,
       headers: buildHeaders([{ Accept: 'application/binary' }, options?.headers]),
+      __security: {},
       __binaryResponse: true,
     });
   }
@@ -228,6 +235,7 @@ export class Playback extends APIResource {
       defaultBaseURL: 'https://stream.mux.com',
       ...options,
       headers: buildHeaders([{ Accept: 'text/vtt' }, options?.headers]),
+      __security: {},
     });
   }
 
@@ -256,6 +264,7 @@ export class Playback extends APIResource {
       defaultBaseURL: 'https://stream.mux.com',
       ...options,
       headers: buildHeaders([{ Accept: 'text/plain' }, options?.headers]),
+      __security: {},
     });
   }
 
@@ -281,6 +290,7 @@ export class Playback extends APIResource {
       query,
       defaultBaseURL: 'https://stream.mux.com',
       ...options,
+      __security: {},
     });
   }
 }
