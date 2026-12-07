@@ -1837,6 +1837,13 @@ export namespace WebhookAskQuestionsJob {
        * Whether the question was skipped due to irrelevance to the video content.
        */
       skipped: boolean;
+
+      /**
+       * Seconds from the start of the asset to the moment that supports the answer.
+       * Omitted when the question is skipped or when no single moment supports the
+       * answer.
+       */
+      timestamp?: number;
     }
   }
 
@@ -2146,6 +2153,13 @@ export namespace WebhookAskQuestionsJobV0 {
        * Whether the question was skipped due to irrelevance to the video content.
        */
       skipped: boolean;
+
+      /**
+       * Seconds from the start of the asset to the moment that supports the answer.
+       * Omitted when the question is skipped or when no single moment supports the
+       * answer.
+       */
+      timestamp?: number;
     }
   }
 
