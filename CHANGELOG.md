@@ -1,5 +1,17 @@
 # Changelog
 
+## [16.6.0](https://github.com/muxinc/mux-ts/compare/v16.5.0...v16.6.0) (2026-12-08)
+
+
+### Features
+
+* **robots:** document the ask-questions answer timestamp (AIT-774) ([6433666](https://github.com/muxinc/mux-ts/commit/643366631adcf881daeb5a909dc242d60ac5312d))
+
+
+### Chores
+
+* **robots:** name Directive condition variants and refresh v0 descriptions ([9e04fa2](https://github.com/muxinc/mux-ts/commit/9e04fa2e4438e859050d3a08ee96d7f9f84eb09d))
+
 ## [16.5.0](https://github.com/muxinc/mux-ts/compare/v16.4.0...v16.5.0) (2026-12-04)
 
 
