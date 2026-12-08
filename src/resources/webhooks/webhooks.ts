@@ -1010,7 +1010,8 @@ export namespace WebhookAnalyzeStructureJobV0 {
 
     /**
      * BCP 47 language code for generated text. Auto-detected from available evidence
-     * when omitted.
+     * when omitted. Transcript cues and verbatim quotes remain in their source
+     * language.
      */
     output_language_code?: string;
 
@@ -1050,7 +1051,8 @@ export namespace WebhookAnalyzeStructureJobV0 {
       audience?: string;
 
       /**
-       * Preferred brand or domain terms to use when supported by the source content.
+       * Preferred brand or domain terms to use when supported by the source content. The
+       * combined length of all terms must be 240 characters or fewer.
        */
       brand_terms?: Array<string>;
 
@@ -1060,8 +1062,11 @@ export namespace WebhookAnalyzeStructureJobV0 {
       granularity?: 'coarse' | 'balanced' | 'fine';
 
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       scope?: OutputSteering.Scope;
 
@@ -1074,8 +1079,11 @@ export namespace WebhookAnalyzeStructureJobV0 {
 
     export namespace OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       export interface Scope {
         /**
@@ -1179,8 +1187,9 @@ export namespace WebhookAnalyzeStructureJobV0 {
    */
   export interface Outputs {
     /**
-     * Generated chapters in timeline order. Always present and empty below the chapter
-     * threshold.
+     * Generated chapters in timeline order. Chapters are generated only when the
+     * analyzed range is at least 60 seconds long and has at least two coverage
+     * segments. Always present, and may be empty even when those conditions are met.
      */
     chapters: Array<Outputs.Chapter>;
 
@@ -2044,16 +2053,22 @@ export namespace WebhookAskQuestionsJobV0 {
      */
     export interface OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       scope?: OutputSteering.Scope;
     }
 
     export namespace OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       export interface Scope {
         /**
@@ -4465,7 +4480,8 @@ export namespace WebhookEditCaptionsJobV0 {
       find: string;
 
       /**
-       * Replacement text to insert when a match is found.
+       * Replacement text to insert when a match is found. Use an empty string to delete
+       * the match.
        */
       replace: string;
 
@@ -4478,7 +4494,8 @@ export namespace WebhookEditCaptionsJobV0 {
 
     export interface SpeakerReplacement {
       /**
-       * Existing speaker label without the surrounding square brackets.
+       * Existing speaker label without the surrounding square brackets. Must match the
+       * label in the track exactly, including case.
        */
       find: string;
 
@@ -5127,7 +5144,7 @@ export namespace WebhookFindBestThumbnailsJobV0 {
      * When true, the highest-scoring thumbnail's timestamp is written to the Mux
      * asset's thumbnail_time once the job completes, making that frame the asset's
      * default poster image. The new thumbnail will appear for some clients sooner than
-     * others, depending on local cache settings.
+     * others, depending on local cache settings. Defaults to false.
      */
     update_asset_thumbnail?: boolean;
   }
@@ -5159,8 +5176,11 @@ export namespace WebhookFindBestThumbnailsJobV0 {
       looking_for?: string;
 
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       scope?: OutputSteering.Scope;
 
@@ -5182,8 +5202,11 @@ export namespace WebhookFindBestThumbnailsJobV0 {
 
     export namespace OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       export interface Scope {
         /**
@@ -6000,7 +6023,8 @@ export namespace WebhookFindKeyMomentsJobV0 {
       audience?: string;
 
       /**
-       * Preferred brand or domain terms to use when supported by the source content.
+       * Preferred brand or domain terms to use when supported by the source content. The
+       * combined length of all terms must be 240 characters or fewer.
        */
       brand_terms?: Array<string>;
 
@@ -6013,8 +6037,11 @@ export namespace WebhookFindKeyMomentsJobV0 {
       >;
 
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       scope?: OutputSteering.Scope;
 
@@ -6042,8 +6069,11 @@ export namespace WebhookFindKeyMomentsJobV0 {
 
     export namespace OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       export interface Scope {
         /**
@@ -6469,7 +6499,8 @@ export namespace WebhookFindScenesJobV0 {
       audience?: string;
 
       /**
-       * Preferred brand or domain terms to use when supported by the source content.
+       * Preferred brand or domain terms to use when supported by the source content. The
+       * combined length of all terms must be 240 characters or fewer.
        */
       brand_terms?: Array<string>;
 
@@ -6479,8 +6510,11 @@ export namespace WebhookFindScenesJobV0 {
       narration_detail?: 'concise' | 'balanced' | 'detailed';
 
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       scope?: OutputSteering.Scope;
 
@@ -6508,8 +6542,11 @@ export namespace WebhookFindScenesJobV0 {
 
     export namespace OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       export interface Scope {
         /**
@@ -7254,7 +7291,8 @@ export namespace WebhookGenerateChaptersJobV0 {
       audience?: string;
 
       /**
-       * Preferred brand or domain terms to use when supported by the source content.
+       * Preferred brand or domain terms to use when supported by the source content. The
+       * combined length of all terms must be 240 characters or fewer.
        */
       brand_terms?: Array<string>;
 
@@ -8066,7 +8104,7 @@ export namespace WebhookGenerateContextualTextJobV0 {
 
       /**
        * Hard output cap in characters or words. Defaults to the channel's cap. Text aims
-       * for about 90% of the cap regardless of the source's length, so set the length
+       * for about 85% of the cap regardless of the source's length, so set the length
        * you want rather than relying on the default. x is always capped at 280
        * characters, even with a word cap.
        */
@@ -8124,7 +8162,8 @@ export namespace WebhookGenerateContextualTextJobV0 {
       audience?: string;
 
       /**
-       * Preferred brand or domain terms to use when supported by the source content.
+       * Preferred brand or domain terms to use when supported by the source content. The
+       * combined length of all terms must be 240 characters or fewer.
        */
       brand_terms?: Array<string>;
 
@@ -8135,8 +8174,11 @@ export namespace WebhookGenerateContextualTextJobV0 {
       call_to_action?: 'none' | 'soft' | 'direct';
 
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       scope?: OutputSteering.Scope;
 
@@ -8150,8 +8192,11 @@ export namespace WebhookGenerateContextualTextJobV0 {
 
     export namespace OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       export interface Scope {
         /**
@@ -8213,11 +8258,17 @@ export namespace WebhookGenerateContextualTextJobV0 {
    * Workflow results. Present when status is 'completed'.
    */
   export interface Outputs {
+    /**
+     * Generated versions of the complete artifact set, one per requested variant.
+     */
     variants: Array<Outputs.Variant>;
   }
 
   export namespace Outputs {
     export interface Variant {
+      /**
+       * Generated deliverables for this variant, one per requested artifact.
+       */
       artifacts: Array<Variant.Artifact>;
 
       /**
@@ -8229,6 +8280,9 @@ export namespace WebhookGenerateContextualTextJobV0 {
 
     export namespace Variant {
       export interface Artifact {
+        /**
+         * Generated text for this artifact.
+         */
         content: string;
 
         /**
@@ -10808,16 +10862,22 @@ export namespace WebhookModerateJobV0 {
      */
     export interface OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       scope?: OutputSteering.Scope;
     }
 
     export namespace OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       export interface Scope {
         /**
@@ -11615,8 +11675,9 @@ export namespace WebhookSummarizeJobV0 {
 
     /**
      * When true, the generated title is written to the Mux asset's metadata
-     * (asset.meta.title) once the summary completes. Best-effort: a metadata-write
-     * failure does not fail the summary.
+     * (asset.meta.title) once the summary completes. Defaults to false. Best-effort: a
+     * metadata-write failure does not fail the summary. Check
+     * outputs.asset_updates.title for the outcome.
      */
     update_asset_meta?: boolean;
   }
@@ -11635,13 +11696,17 @@ export namespace WebhookSummarizeJobV0 {
       audience?: string;
 
       /**
-       * Preferred brand or domain terms to use when supported by the source content.
+       * Preferred brand or domain terms to use when supported by the source content. The
+       * combined length of all terms must be 240 characters or fewer.
        */
       brand_terms?: Array<string>;
 
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       scope?: OutputSteering.Scope;
 
@@ -11660,8 +11725,11 @@ export namespace WebhookSummarizeJobV0 {
 
     export namespace OutputSteering {
       /**
-       * Optional media execution window. Results remain timestamped against the original
-       * media timeline.
+       * Optional media execution window in seconds on the original asset timeline. At
+       * least one of start_time and end_time is required, and start_time must be less
+       * than end_time. An end_time past the end of the media is clamped to it, and a
+       * window that starts at or after the end of the media is rejected. Results remain
+       * timestamped against the original media timeline.
        */
       export interface Scope {
         /**
@@ -12318,8 +12386,10 @@ export namespace WebhookTranslateAudioJobV0 {
 
     /**
      * Whether to automatically upload the translated audio track to the Mux asset.
-     * Defaults to true. Must be false for audio-only assets; the job returns
-     * downloadable audio instead.
+     * Defaults to true. Must be false for audio-only assets, clips, and assets created
+     * from live streams, because Mux cannot add audio tracks to them; the job then
+     * returns downloadable audio instead. To keep a clip's dub on Mux, dub its source
+     * asset.
      */
     upload_to_mux?: boolean;
   }

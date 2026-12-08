@@ -548,7 +548,8 @@ export namespace WorkflowBinding {
 
       /**
        * BCP 47 language code for generated text. Auto-detected from available evidence
-       * when omitted.
+       * when omitted. Transcript cues and verbatim quotes remain in their source
+       * language.
        */
       output_language_code?: string;
 
@@ -657,8 +658,9 @@ export namespace WorkflowBinding {
 
       /**
        * When true, the generated title is written to the Mux asset's metadata
-       * (asset.meta.title) once the summary completes. Best-effort: a metadata-write
-       * failure does not fail the summary.
+       * (asset.meta.title) once the summary completes. Defaults to false. Best-effort: a
+       * metadata-write failure does not fail the summary. Check
+       * outputs.asset_updates.title for the outcome.
        */
       update_asset_meta?: boolean;
     }
@@ -1162,7 +1164,8 @@ export namespace WorkflowBinding {
         find: string;
 
         /**
-         * Replacement text to insert when a match is found.
+         * Replacement text to insert when a match is found. Use an empty string to delete
+         * the match.
          */
         replace: string;
 
@@ -1326,8 +1329,10 @@ export namespace WorkflowBinding {
 
       /**
        * Whether to automatically upload the translated audio track to the Mux asset.
-       * Defaults to true. Must be false for audio-only assets; the job returns
-       * downloadable audio instead.
+       * Defaults to true. Must be false for audio-only assets, clips, and assets created
+       * from live streams, because Mux cannot add audio tracks to them; the job then
+       * returns downloadable audio instead. To keep a clip's dub on Mux, dub its source
+       * asset.
        */
       upload_to_mux?: boolean;
     }
@@ -1688,7 +1693,7 @@ export namespace WorkflowBinding {
        * When true, the highest-scoring thumbnail's timestamp is written to the Mux
        * asset's thumbnail_time once the job completes, making that frame the asset's
        * default poster image. The new thumbnail will appear for some clients sooner than
-       * others, depending on local cache settings.
+       * others, depending on local cache settings. Defaults to false.
        */
       update_asset_thumbnail?: boolean;
     }
