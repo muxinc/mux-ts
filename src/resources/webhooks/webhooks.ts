@@ -231,7 +231,7 @@ export namespace BaseWebhookEvent {
     /**
      * Unique identifier for the webhook
      */
-    webhook_id?: number;
+    webhook_id?: string;
   }
 
   export interface Environment {
