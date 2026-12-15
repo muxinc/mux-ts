@@ -1,5 +1,22 @@
 # Changelog
 
+## [16.7.0](https://github.com/muxinc/mux-ts/compare/v16.6.0...v16.7.0) (2026-12-15)
+
+
+### Features
+
+* **robots:** add the skipped Directive node state ([6113124](https://github.com/muxinc/mux-ts/commit/61131244f664ae94de41e1cc03e861f0c5fa2692))
+
+
+### Bug Fixes
+
+* **webhooks:** a delivery attempt's webhook_id is a string ([333c5de](https://github.com/muxinc/mux-ts/commit/333c5de409d254bad73af2ad0d4cfafc79630b08))
+
+
+### Chores
+
+* **playback:** drop the generated-captions-only caveat from the transcript description ([727fe81](https://github.com/muxinc/mux-ts/commit/727fe81f56cff63f8297236c6d0564352efa24fc))
+
 ## [16.6.0](https://github.com/muxinc/mux-ts/compare/v16.5.0...v16.6.0) (2026-12-08)
 
 
