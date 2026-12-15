@@ -123,7 +123,8 @@ export type NodeState =
   | NodeState.NodeStateDispatchedV0
   | NodeState.NodeStateFailedV0
   | NodeState.NodeStateWaitingForResourcesV0
-  | NodeState.NodeStateWaitingForSourceWorkflowV0;
+  | NodeState.NodeStateWaitingForSourceWorkflowV0
+  | NodeState.NodeStateSkippedV0;
 
 export namespace NodeState {
   export interface NodeStateDispatchedV0 {
@@ -214,6 +215,40 @@ export namespace NodeState {
     source_workflows: Array<string>;
 
     status: 'waiting_for_source_workflow';
+
+    /**
+     * The Robots workflow for this binding.
+     */
+    workflow_name:
+      | 'analyze-structure'
+      | 'summarize'
+      | 'generate-contextual-text'
+      | 'moderate'
+      | 'generate-chapters'
+      | 'find-scenes'
+      | 'edit-captions'
+      | 'translate-captions'
+      | 'translate-audio'
+      | 'ask-questions'
+      | 'find-key-moments'
+      | 'generate-engagement-insights'
+      | 'generate-premium-captions'
+      | 'find-best-thumbnails';
+  }
+
+  export interface NodeStateSkippedV0 {
+    /**
+     * Human-readable diagnostic explaining why the binding didn't need to run, e.g.
+     * the asset already has its output.
+     */
+    reason: string;
+
+    /**
+     * Declared binding id from `directive.workflows[]`.
+     */
+    reference_id: string;
+
+    status: 'skipped';
 
     /**
      * The Robots workflow for this binding.

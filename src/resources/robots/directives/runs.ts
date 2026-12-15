@@ -83,7 +83,8 @@ export type DirectiveNodeState =
   | DirectiveNodeState.DirectiveNodeDispatched
   | DirectiveNodeState.DirectiveNodeFailed
   | DirectiveNodeState.DirectiveNodeWaitingForResources
-  | DirectiveNodeState.DirectiveNodeWaitingForSourceBindings;
+  | DirectiveNodeState.DirectiveNodeWaitingForSourceBindings
+  | DirectiveNodeState.DirectiveNodeSkipped;
 
 export namespace DirectiveNodeState {
   export interface DirectiveNodeDispatched {
@@ -191,6 +192,39 @@ export namespace DirectiveNodeState {
       | 'generate-premium-captions'
       | 'find-best-thumbnails';
   }
+
+  export interface DirectiveNodeSkipped {
+    /**
+     * Human-readable diagnostic explaining why the binding didn't need to run, e.g.
+     * the asset already has its output.
+     */
+    reason: string;
+
+    /**
+     * Declared binding reference_id from directive.bindings[].
+     */
+    reference_id: string;
+
+    status: 'skipped';
+
+    /**
+     * The Robots workflow for this binding.
+     */
+    workflow:
+      | 'analyze-structure'
+      | 'summarize'
+      | 'generate-contextual-text'
+      | 'moderate'
+      | 'generate-chapters'
+      | 'edit-captions'
+      | 'translate-captions'
+      | 'translate-audio'
+      | 'ask-questions'
+      | 'find-key-moments'
+      | 'generate-engagement-insights'
+      | 'generate-premium-captions'
+      | 'find-best-thumbnails';
+  }
 }
 
 /**
@@ -215,8 +249,8 @@ export interface DirectiveRun {
   directive_id: string;
 
   /**
-   * Per-binding state in configuration order. Failed nodes retain their reason
-   * diagnostic.
+   * Per-binding state in configuration order. Failed and skipped nodes carry a
+   * reason.
    */
   node_states: Array<DirectiveNodeState>;
 

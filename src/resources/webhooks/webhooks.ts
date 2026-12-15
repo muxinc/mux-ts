@@ -3848,14 +3848,15 @@ export interface WebhookDirectiveRun {
   directive_id: string;
 
   /**
-   * Per-binding state in configuration order. Failed nodes retain their reason
-   * diagnostic.
+   * Per-binding state in configuration order. Failed and skipped nodes carry a
+   * reason.
    */
   node_states: Array<
     | WebhookDirectiveRun.DirectiveNodeDispatched
     | WebhookDirectiveRun.DirectiveNodeFailed
     | WebhookDirectiveRun.DirectiveNodeWaitingForResources
     | WebhookDirectiveRun.DirectiveNodeWaitingForSourceBindings
+    | WebhookDirectiveRun.DirectiveNodeSkipped
   >;
 
   /**
@@ -3966,6 +3967,39 @@ export namespace WebhookDirectiveRun {
     source_bindings: Array<string>;
 
     status: 'waiting_for_source_bindings';
+
+    /**
+     * The Robots workflow for this binding.
+     */
+    workflow:
+      | 'analyze-structure'
+      | 'summarize'
+      | 'generate-contextual-text'
+      | 'moderate'
+      | 'generate-chapters'
+      | 'edit-captions'
+      | 'translate-captions'
+      | 'translate-audio'
+      | 'ask-questions'
+      | 'find-key-moments'
+      | 'generate-engagement-insights'
+      | 'generate-premium-captions'
+      | 'find-best-thumbnails';
+  }
+
+  export interface DirectiveNodeSkipped {
+    /**
+     * Human-readable diagnostic explaining why the binding didn't need to run, e.g.
+     * the asset already has its output.
+     */
+    reason: string;
+
+    /**
+     * Declared binding reference_id from directive.bindings[].
+     */
+    reference_id: string;
+
+    status: 'skipped';
 
     /**
      * The Robots workflow for this binding.
@@ -13929,6 +13963,7 @@ export namespace RobotsDirectiveRunCompletedWebhookEvent {
       | Data.NodeStateFailed
       | Data.NodeStateWaitingForResources
       | Data.NodeStateWaitingForSourceWorkflow
+      | Data.NodeStateSkipped
     >;
 
     /**
@@ -14031,6 +14066,40 @@ export namespace RobotsDirectiveRunCompletedWebhookEvent {
       source_workflows: Array<string>;
 
       status: 'waiting_for_source_workflow';
+
+      /**
+       * The Robots workflow for this binding.
+       */
+      workflow_name:
+        | 'analyze-structure'
+        | 'summarize'
+        | 'generate-contextual-text'
+        | 'moderate'
+        | 'generate-chapters'
+        | 'find-scenes'
+        | 'edit-captions'
+        | 'translate-captions'
+        | 'translate-audio'
+        | 'ask-questions'
+        | 'find-key-moments'
+        | 'generate-engagement-insights'
+        | 'generate-premium-captions'
+        | 'find-best-thumbnails';
+    }
+
+    export interface NodeStateSkipped {
+      /**
+       * Human-readable diagnostic explaining why the binding didn't need to run, e.g.
+       * the asset already has its output.
+       */
+      reason: string;
+
+      /**
+       * Declared binding id from `directive.workflows[]`.
+       */
+      reference_id: string;
+
+      status: 'skipped';
 
       /**
        * The Robots workflow for this binding.
@@ -14098,6 +14167,7 @@ export namespace RobotsDirectiveRunCreatedWebhookEvent {
       | Data.NodeStateFailed
       | Data.NodeStateWaitingForResources
       | Data.NodeStateWaitingForSourceWorkflow
+      | Data.NodeStateSkipped
     >;
 
     /**
@@ -14200,6 +14270,40 @@ export namespace RobotsDirectiveRunCreatedWebhookEvent {
       source_workflows: Array<string>;
 
       status: 'waiting_for_source_workflow';
+
+      /**
+       * The Robots workflow for this binding.
+       */
+      workflow_name:
+        | 'analyze-structure'
+        | 'summarize'
+        | 'generate-contextual-text'
+        | 'moderate'
+        | 'generate-chapters'
+        | 'find-scenes'
+        | 'edit-captions'
+        | 'translate-captions'
+        | 'translate-audio'
+        | 'ask-questions'
+        | 'find-key-moments'
+        | 'generate-engagement-insights'
+        | 'generate-premium-captions'
+        | 'find-best-thumbnails';
+    }
+
+    export interface NodeStateSkipped {
+      /**
+       * Human-readable diagnostic explaining why the binding didn't need to run, e.g.
+       * the asset already has its output.
+       */
+      reason: string;
+
+      /**
+       * Declared binding id from `directive.workflows[]`.
+       */
+      reference_id: string;
+
+      status: 'skipped';
 
       /**
        * The Robots workflow for this binding.
@@ -14267,6 +14371,7 @@ export namespace RobotsDirectiveRunErroredWebhookEvent {
       | Data.NodeStateFailed
       | Data.NodeStateWaitingForResources
       | Data.NodeStateWaitingForSourceWorkflow
+      | Data.NodeStateSkipped
     >;
 
     /**
@@ -14369,6 +14474,40 @@ export namespace RobotsDirectiveRunErroredWebhookEvent {
       source_workflows: Array<string>;
 
       status: 'waiting_for_source_workflow';
+
+      /**
+       * The Robots workflow for this binding.
+       */
+      workflow_name:
+        | 'analyze-structure'
+        | 'summarize'
+        | 'generate-contextual-text'
+        | 'moderate'
+        | 'generate-chapters'
+        | 'find-scenes'
+        | 'edit-captions'
+        | 'translate-captions'
+        | 'translate-audio'
+        | 'ask-questions'
+        | 'find-key-moments'
+        | 'generate-engagement-insights'
+        | 'generate-premium-captions'
+        | 'find-best-thumbnails';
+    }
+
+    export interface NodeStateSkipped {
+      /**
+       * Human-readable diagnostic explaining why the binding didn't need to run, e.g.
+       * the asset already has its output.
+       */
+      reason: string;
+
+      /**
+       * Declared binding id from `directive.workflows[]`.
+       */
+      reference_id: string;
+
+      status: 'skipped';
 
       /**
        * The Robots workflow for this binding.
@@ -14436,6 +14575,7 @@ export namespace RobotsDirectiveRunPartialWebhookEvent {
       | Data.NodeStateFailed
       | Data.NodeStateWaitingForResources
       | Data.NodeStateWaitingForSourceWorkflow
+      | Data.NodeStateSkipped
     >;
 
     /**
@@ -14538,6 +14678,40 @@ export namespace RobotsDirectiveRunPartialWebhookEvent {
       source_workflows: Array<string>;
 
       status: 'waiting_for_source_workflow';
+
+      /**
+       * The Robots workflow for this binding.
+       */
+      workflow_name:
+        | 'analyze-structure'
+        | 'summarize'
+        | 'generate-contextual-text'
+        | 'moderate'
+        | 'generate-chapters'
+        | 'find-scenes'
+        | 'edit-captions'
+        | 'translate-captions'
+        | 'translate-audio'
+        | 'ask-questions'
+        | 'find-key-moments'
+        | 'generate-engagement-insights'
+        | 'generate-premium-captions'
+        | 'find-best-thumbnails';
+    }
+
+    export interface NodeStateSkipped {
+      /**
+       * Human-readable diagnostic explaining why the binding didn't need to run, e.g.
+       * the asset already has its output.
+       */
+      reason: string;
+
+      /**
+       * Declared binding id from `directive.workflows[]`.
+       */
+      reference_id: string;
+
+      status: 'skipped';
 
       /**
        * The Robots workflow for this binding.
