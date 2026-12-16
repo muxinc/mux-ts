@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.7.1](https://github.com/muxinc/mux-ts/compare/v16.7.0...v16.7.1) (2026-12-16)
+
+
+### Chores
+
+* **stlc:** pin generators that stop pointing SDK users at Stainless ([fd348b8](https://github.com/muxinc/mux-ts/commit/fd348b82fd7fc7610e1f48388f1a53265dda4127))
+
 ## [16.7.0](https://github.com/muxinc/mux-ts/compare/v16.6.0...v16.7.0) (2026-12-15)
 
 
