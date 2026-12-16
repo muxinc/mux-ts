@@ -76,8 +76,6 @@ const newServer = async ({
     //
     // Note: Permissions are best-effort and intended to prevent clients from doing unexpected things;
     // they're not a hard security boundary, so we allow arbitrary, client-driven overrides.
-    //
-    // See the Stainless MCP documentation for more details.
     const clientPermissionsHeader = req.headers['x-stainless-mcp-client-permissions'];
     if (typeof clientPermissionsHeader === 'string') {
       try {
