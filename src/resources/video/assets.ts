@@ -548,6 +548,11 @@ export interface Asset {
   aspect_ratio?: string;
 
   /**
+   * The delivery profile set on this asset. `hls_podcast` is the only profile today.
+   */
+  delivery_profile?: 'hls_podcast';
+
+  /**
    * The Mux Robots directives applied to the asset.
    */
   directives?: Array<Directive>;
@@ -976,6 +981,12 @@ export interface AssetOptions {
    * the source asset.
    */
   copy_overlays?: boolean;
+
+  /**
+   * Set this field to `hls_podcast` to ensure we package the HLS output to meet
+   * Apple's video podcast requirements.
+   */
+  delivery_profile?: 'hls_podcast';
 
   /**
    * An array of Mux Robots directives to apply to the asset.
@@ -1673,6 +1684,12 @@ export interface AssetCreateParams {
    * the source asset.
    */
   copy_overlays?: boolean;
+
+  /**
+   * Set this field to `hls_podcast` to ensure we package the HLS output to meet
+   * Apple's video podcast requirements.
+   */
+  delivery_profile?: 'hls_podcast';
 
   /**
    * An array of Mux Robots directives to apply to the asset.

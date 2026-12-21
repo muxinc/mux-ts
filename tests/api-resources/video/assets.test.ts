@@ -54,6 +54,7 @@ describe('resource assets', () => {
       ],
       advanced_playback_policies: [{ drm_configuration_id: 'drm_configuration_id', policy: 'public' }],
       copy_overlays: true,
+      delivery_profile: 'hls_podcast',
       directives: [{ id: 'id' }],
       encoding_tier: 'smart',
       generate_shots: true,
