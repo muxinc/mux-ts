@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.8.0](https://github.com/muxinc/mux-ts/compare/v16.7.1...v16.8.0) (2026-12-21)
+
+
+### Features
+
+* **video:** add delivery_profile to assets ([9eaacab](https://github.com/muxinc/mux-ts/commit/9eaacabc81a412894a814627a2ada4378e733a80))
+
 ## [16.7.1](https://github.com/muxinc/mux-ts/compare/v16.7.0...v16.7.1) (2026-12-16)
 
 
