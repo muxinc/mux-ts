@@ -7,12 +7,6 @@
 
 * **video:** add delivery_profile to assets ([9eaacab](https://github.com/muxinc/mux-ts/commit/9eaacabc81a412894a814627a2ada4378e733a80))
 
-
-### Chores
-
-* **python:** build with uv and target mux-python's main branch ([8e30e63](https://github.com/muxinc/mux-ts/commit/8e30e632a4450e7dc501220d3c3444f8f16af80b))
-* **python:** make Python 3.10 the SDK's minimum ([2948f3c](https://github.com/muxinc/mux-ts/commit/2948f3c64dae7de2b8af991fc5f89c7dab9b93e0))
-
 ## [16.7.1](https://github.com/muxinc/mux-ts/compare/v16.7.0...v16.7.1) (2026-12-16)
 
 
